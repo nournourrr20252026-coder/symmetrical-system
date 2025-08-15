@@ -1,0 +1,147 @@
+{
+	"info": {
+		"_postman_id": "d7e8f9g0-1234-5678-90ab-cdef12345678",
+		"name": "Laravel Signup API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_collection_link": "https://www.postman.com/collections/d7e8f9g0-1234-5678-90ab-cdef12345678"
+	},
+	"item": [
+		{
+			"name": "Check Email",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"test@example.com\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8000/api/signup/check",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"signup",
+						"check"
+					]
+				},
+				"description": "Checks if an email is available and initiates a signup session."
+			},
+			"response": []
+		},
+		{
+			"name": "Verify Code",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"session\": \"{{session_id}}\",\n    \"code\": \"{{verification_code}}\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8000/api/signup/verify",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"signup",
+						"verify"
+					]
+				},
+				"description": "Verifies the provided code for a given session."
+			},
+			"response": []
+		},
+		{
+			"name": "Set Password",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"session\": \"{{session_id}}\",\n    \"password\": \"SecurePassword123!\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8000/api/signup/password",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"signup",
+						"password"
+					]
+				},
+				"description": "Sets the user's password and completes the signup process."
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Extract session_id and verification_code from the first request\nif (pm.request.url.includes(\'/signup/check\')) {\n    const response = pm.response.json();\n    if (response.success) {\n        pm.environment.set(\'session_id\', response.session);\n        pm.environment.set(\'verification_code\', response.debug_code);\n        console.log(\'Session ID:\', response.session);\n        console.log(\'Verification Code:\', response.debug_code);\n    }\n}"
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "session_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "verification_code",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
+
